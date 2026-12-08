@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b67">
+<title>لوحة قيادة التسويق | مستشفى السيادة الحديث</title>
+<style>
+:root{--navy:#123b67;--blue:#1769aa;--red:#c83d45;--ink:#172b42;--muted:#65758a;--bg:#f3f6fa;--line:#e2e8f0;--white:#fff;--green:#18845b;--amber:#a96a08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#102f52,#1769aa);color:#fff;padding:26px max(18px,calc((100% - 1180px)/2));}
+.top{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.mark{width:48px;height:48px;border:2px solid #ffffff88;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:17px}.brand h1{font-size:21px;margin:0}.brand p{margin:2px 0 0;color:#dcecff;font-size:13px}
+.header-note{font-size:12px;color:#e4efff}
+main{max-width:1180px;margin:22px auto;padding:0 16px 40px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer;font-size:13px}.primary{background:var(--blue);color:#fff}.light{background:#e8f0f8;color:var(--navy)}.danger{background:#fff0f0;color:#a22d35}
+.notice{background:#fff8e8;border:1px solid #f0dfb6;color:#76500d;border-radius:12px;padding:12px 15px;font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 3px 12px #173b5d08}
+.kpi small{color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:27px;margin:5px 0;color:var(--navy)}.kpi span{font-size:11px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 12px}.section-title h2{font-size:17px;margin:0}.section-title p{margin:0;color:var(--muted);font-size:12px}
+.departments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.dept{padding:14px}.dept-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.dept h3{font-size:14px;margin:0}.num{width:29px;height:29px;border-radius:9px;background:#eaf2fb;color:var(--blue);display:grid;place-items:center;font-weight:bold}.dept select{width:100%;margin-top:13px;border:1px solid var(--line);border-radius:9px;padding:9px;background:white;color:var(--ink)}
+.status{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf1f5;color:#506176}.status.done{background:#e8f6ef;color:#13764f}.status.work{background:#fff4df;color:#96600a}.status.stop{background:#fff0f0;color:#a22d35}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.chart-wrap{height:245px;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px;background:var(--blue)}.dot.red{background:var(--red)}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}input,select{font:inherit}input[type=number],input[type=date],input[type=text]{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff;color:var(--ink)}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.field{min-width:0}.field button{width:100%;margin-top:21px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:normal;background:#f8fafc}
+.empty{color:var(--muted);font-size:13px;padding:14px 0}.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:22px}
+@media(max-width:850px){.grid,.departments{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.grid,.departments,.formgrid{grid-template-columns:1fr 1fr}.brand h1{font-size:17px}.card{padding:13px}.kpi strong{font-size:23px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark">SMH</div><div><h1>لوحة قيادة التسويق</h1><p>مستشفى السيادة الحديث</p></div></div><div class="header-note">نسخة تشغيلية أولية · تُحفظ البيانات على هذا الجهاز فقط</div></div></header>
+<main>
+<div class="toolbar">
+<button class="primary" id="exportBtn">تنزيل نسخة احتياطية</button>
+<button class="light" id="importBtn">استعادة نسخة</button><input id="importFile" type="file" accept="application/json" hidden>
+<button class="light" id="printBtn">طباعة التقرير</button>
+<button class="danger" id="resetBtn">مسح بيانات هذا الجهاز</button>
+</div>
+<div class="notice">تنبيه الخصوصية: لا تدخل أسماء المرضى أو أرقامهم أو تفاصيلهم الطبية. أدخل مؤشرات إجمالية فقط. هذه اللوحة لا تتصل بفيسبوك ولا تنشر المحتوى.</div>
+<div class="grid" id="kpis">
+<div class="card kpi"><small>المشاهدات</small><strong id="viewsKpi">—</strong><span>للفترة المسجلة</span></div>
+<div class="card kpi"><small>الوصول</small><strong id="reachKpi">—</strong><span>للفترة المسجلة</span></div>
+<div class="card kpi"><small>التفاعلات</small><strong id="engagementKpi">—</strong><span>للفترة المسجلة</span></div>
+<div class="card kpi"><small>الاستفسارات</small><strong id="messagesKpi">—</strong><span>إجمالي الاستفسارات</span></div>
+</div>
+<div class="section-title"><h2>حالة الأقسام الثمانية</h2><p>غيّر الحالة بحسب آخر متابعة موثقة</p></div>
+<div class="departments" id="departments"></div>
+<div class="section-title"><h2>مؤشرات الأداء</h2><p>تتحدث عند حفظ بيانات الفترة</p></div>
+<div class="two">
+<div class="card"><div class="section-title" style="margin:0 0 8px"><h2>اتجاه المؤشرات المسجلة</h2></div><div class="chart-legend"><span><i class="dot"></i>الوصول</span><span><i class="dot red"></i>التفاعلات</span></div><div class="chart-wrap" id="chart"></div></div>
+<div class="card"><h2 style="font-size:15px;margin:0 0 12px">إضافة تقرير فترة</h2>
+<form id="metricsForm"><div class="formgrid">
+<div class="field"><label for="period">الفترة / التاريخ</label><input id="period" type="text" placeholder="مثال: 1–7 ديسمبر" required></div>
+<div class="field"><label for="views">المشاهدات</label><input id="views" type="number" min="0" placeholder="0"></div>
+<div class="field"><label for="reach">الوصول</label><input id="reach" type="number" min="0" placeholder="0"></div>
+<div class="field"><label for="engagement">التفاعلات</label><input id="engagement" type="number" min="0" placeholder="0"></div>
+<div class="field"><label for="messages">الاستفسارات</label><input id="messages" type="number" min="0" placeholder="0"></div>
+<div class="field"><button class="primary" type="submit">حفظ الفترة</button></div>
+</div></form>
+<p class="empty" id="saveHint">أدخل الأرقام من إحصاءات Meta للفترة نفسها. لا تضع تقديرات.</p>
+</div>
+</div>
+<div class="section-title"><h2>سجل الفترات</h2><p>الأحدث يظهر أولاً</p></div>
+<div class="card" style="overflow:auto"><table><thead><tr><th>الفترة</th><th>المشاهدات</th><th>الوصول</th><th>التفاعلات</th><th>الاستفسارات</th></tr></thead><tbody id="history"></tbody></table><div class="empty" id="noHistory">لم تُسجل بيانات بعد.</div></div>
+<div class="foot">مستشفى السيادة الحديث · لوحة داخلية أولية · لا تمثل لوحة Meta الرسمية</div>
+</main>
+<script>
+const deptNames=["استخبارات المنافسين","البحث والتطوير","الإدارة العامة والجودة","استوديو الفيديو","دراسة المستشفيات العالمية","تحليل الجمهور ونمو الصفحة","الموارد البشرية","مختبر الأدوات المجانية"];
+const statuses=["لم يبدأ","جارٍ العمل","مكتمل","متوقف"];
+const key="smh_marketing_dashboard_v1";
+let state={departments:deptNames.map(()=>statuses[0]),reports:[]};
+function load(){try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s&&Array.isArray(s.departments)&&Array.isArray(s.reports))state=s}catch(e){}}
+function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+function fmt(n){return Number(n||0).toLocaleString("en-US")}
+function renderDepartments(){const root=document.getElementById("departments");root.innerHTML="";deptNames.forEach((name,i)=>{const el=document.createElement("div");el.className="card dept";const h=document.createElement("div");h.className="dept-head";const title=document.createElement("h3");title.textContent=name;const num=document.createElement("span");num.className="num";num.textContent=i+1;h.append(title,num);const sel=document.createElement("select");statuses.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;sel.append(o)});sel.value=state.departments[i]||statuses[0];sel.addEventListener("change",()=>{state.departments[i]=sel.value;save()});el.append(h,sel);root.append(el)})}
+function renderChart(){const root=document.getElementById("chart");const rows=state.reports.slice(-7);if(!rows.length){root.innerHTML='<div class="empty">أضف أول تقرير لعرض الرسم البياني.</div>';return}const max=Math.max(1,...rows.flatMap(r=>[+r.reach||0,+r.engagement||0]));const w=600,h=220,left=44,bottom=34,top=12,plotH=h-top-bottom,plotW=w-left-12;let svg='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="رسم بياني للوصول والتفاعلات">';for(let i=0;i<4;i++){let y=top+i*plotH/3;svg+='<line x1="'+left+'" y1="'+y+'" x2="'+w+'" y2="'+y+'" stroke="#e6edf4"/>'}const step=plotW/rows.length;rows.forEach((r,i)=>{const x=left+i*step+step/2;const bh=(+r.reach||0)/max*plotH;const eh=(+r.engagement||0)/max*plotH;svg+='<rect x="'+(x-12)+'" y="'+(top+plotH-bh)+'" width="12" height="'+bh+'" rx="3" fill="#1769aa"/>';svg+='<rect x="'+x+'" y="'+(top+plotH-eh)+'" width="12" height="'+eh+'" rx="3" fill="#c83d45"/>';svg+='<text x="'+(x+1)+'" y="'+(h-9)+'" text-anchor="middle" font-size="10" fill="#65758a">'+(i+1)+'</text>'});svg+='</svg>';root.innerHTML=svg}
+function renderHistory(){const body=document.getElementById("history");body.innerHTML="";[...state.reports].reverse().forEach(r=>{const tr=document.createElement("tr");[r.period,fmt(r.views),fmt(r.reach),fmt(r.engagement),fmt(r.messages)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});body.append(tr)});document.getElementById("noHistory").style.display=state.reports.length?"none":"block"}
+function renderKpis(){const last=state.reports[state.reports.length-1]||{};document.getElementById("viewsKpi").textContent=last.views==null?"—":fmt(last.views);document.getElementById("reachKpi").textContent=last.reach==null?"—":fmt(last.reach);document.getElementById("engagementKpi").textContent=last.engagement==null?"—":fmt(last.engagement);document.getElementById("messagesKpi").textContent=last.messages==null?"—":fmt(last.messages)}
+function render(){renderDepartments();renderHistory();renderChart();renderKpis()}
+document.getElementById("metricsForm").addEventListener("submit",e=>{e.preventDefault();const period=document.getElementById("period").value.trim();if(!period)return;const number=id=>{const v=document.getElementById(id).value;return v===""?null:Number(v)};state.reports.push({period,views:number("views"),reach:number("reach"),engagement:number("engagement"),messages:number("messages")});save();e.target.reset();document.getElementById("saveHint").textContent="تم حفظ التقرير على هذا الجهاز."});
+document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="smh-dashboard-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!Array.isArray(s.departments)||!Array.isArray(s.reports))throw Error();state=s;save();alert("تم استعادة النسخة الاحتياطية.")}catch(err){alert("تعذر قراءة الملف. اختر نسخة احتياطية صحيحة من اللوحة.")}e.target.value=""};
+document.getElementById("printBtn").onclick=()=>window.print();
+document.getElementById("resetBtn").onclick=()=>{if(confirm("سيتم حذف بيانات اللوحة المحفوظة في هذا المتصفح فقط. هل تريد المتابعة؟")){localStorage.removeItem(key);state={departments:deptNames.map(()=>statuses[0]),reports:[]};render()}};
+load();render();
+</script>
+</body></html>
