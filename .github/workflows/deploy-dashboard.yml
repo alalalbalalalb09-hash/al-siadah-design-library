@@ -1,4 +1,4 @@
-name: Deploy marketing dashboard to GitHub Pages
+name: Build and deploy marketing dashboard to GitHub Pages
 
 on:
   push:
@@ -18,20 +18,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 09-منظومة-التسويق/dashboard/package-lock.json
+      - name: Install dependencies
+        working-directory: 09-منظومة-التسويق/dashboard
+        run: npm install
+      - name: Build dashboard
+        working-directory: 09-منظومة-التسويق/dashboard
+        run: npm run build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 09-منظومة-التسويق/dashboard/dist
   deploy:
+    needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload dashboard site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: 09-منظومة-التسويق/dashboard
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
