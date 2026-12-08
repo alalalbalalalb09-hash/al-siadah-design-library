@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "name": "قاعدة المعرفة المعتمدة لمستشفى السيادة الحديث",
+  "language": "ar",
+  "last_reviewed": "2026-12-08",
+  "policy": {
+    "answer_only_from_approved_facts": true,
+    "unknown_or_expired": "escalate_to_human",
+    "medical_diagnosis_or_treatment": "forbidden",
+    "patient_data_storage": "forbidden",
+    "public_reply_sending": "disabled",
+    "note": "هذه قاعدة معلومات مؤسسية للتجربة؛ لا تحتوي بيانات مرضى ولا تعني اتصالاً بمنصة Meta."
+  },
+  "hospital": {
+    "name": {
+      "value": "مستشفى السيادة الحديث",
+      "status": "approved",
+      "scope": "general",
+      "source": "إعدادات-المستشفى-والحقائق-المعتمدة.md"
+    },
+    "english_name": {
+      "value": "AL Siadah Modern Hospital",
+      "status": "approved",
+      "scope": "general",
+      "source": "إعدادات-المستشفى-والحقائق-المعتمدة.md"
+    },
+    "abbreviation": {
+      "value": "SMH",
+      "status": "approved",
+      "scope": "general",
+      "source": "إعدادات-المستشفى-والحقائق-المعتمدة.md"
+    },
+    "tagline": {
+      "value": "أول مستشفى أهلي في صنعاء",
+      "status": "approved",
+      "scope": "marketing_only",
+      "source": "إعدادات-المستشفى-والحقائق-المعتمدة.md"
+    },
+    "colors": {
+      "value": [
+        "الأزرق",
+        "الأحمر",
+        "الأبيض"
+      ],
+      "status": "approved",
+      "scope": "visual_identity",
+      "source": "إعدادات-المستشفى-والحقائق-المعتمدة.md"
+    },
+    "logo": {
+      "value": "الملف الأصلي في مجلد 02-الشعارات؛ يمنع إعادة الرسم أو التعديل أو الاستبدال",
+      "status": "approved",
+      "scope": "visual_identity",
+      "source": "إعدادات-المستشفى-والحقائق-المعتمدة.md"
+    }
+  },
+  "contact": {
+    "phone": {
+      "value": "780852292",
+      "status": "approved",
+      "scope": "public_contact",
+      "source": "إعدادات-المستشفى-والحقائق-المعتمدة.md"
+    },
+    "address": {
+      "value": "عمران / ريدة – المثلث – جوار مطاعم الأقصى – خط صنعاء صعدة",
+      "status": "approved",
+      "scope": "public_contact",
+      "source": "إعدادات-المستشفى-والحقائق-المعتمدة.md"
+    }
+  },
+  "services": [
+    {
+      "id": "orthopedics_fracture_fixation",
+      "name": "تثبيت الكسور بالشرائح والمسامير",
+      "status": "scoped_confirmation",
+      "scope": "حملة العظام فقط",
+      "auto_answer": false,
+      "reason": "تأكيد سابق مرتبط بحملة؛ يلزم تأكيد استمرار الخدمة قبل استخدامها في رد مباشر."
+    },
+    {
+      "id": "slipped_disc",
+      "name": "علاج الانزلاق الغضروفي",
+      "status": "scoped_confirmation",
+      "scope": "حملة العظام فقط",
+      "auto_answer": false,
+      "reason": "تأكيد سابق مرتبط بحملة؛ يلزم تأكيد استمرار الخدمة قبل استخدامها في رد مباشر."
+    },
+    {
+      "id": "knee_surgeries",
+      "name": "عمليات الركبة",
+      "status": "scoped_confirmation",
+      "scope": "حملة العظام فقط",
+      "auto_answer": false,
+      "reason": "تأكيد سابق مرتبط بحملة؛ يلزم تأكيد استمرار الخدمة قبل استخدامها في رد مباشر."
+    }
+  ],
+  "doctors": [],
+  "prices": [],
+  "offers": [],
+  "schedules": [],
+  "departments": [],
+  "pending_confirmation": [
+    "القائمة الحالية الكاملة للأقسام والعيادات والخدمات",
+    "أسماء الأطباء ومؤهلاتهم وتخصصاتهم",
+    "أوقات الدوام ومواعيد العيادات وتوفر الأطباء",
+    "الأسعار والعروض السارية وشروطها وتواريخ انتهائها",
+    "الخدمات المتاحة حالياً خارج نطاق حملة العظام"
+  ],
+  "escalation": {
+    "emergency": "توجيه المرسل لطلب الرعاية الطارئة فوراً من أقرب مرفق طوارئ؛ لا ينتظر رد الصفحة.",
+    "medical_questions": "لا تشخيص ولا علاج ولا جرعات؛ إحالة بشرية.",
+    "complaints_and_patient_safety": "إحالة فورية لمسؤول بشري مخول.",
+    "privacy": "إيقاف المعالجة الآلية وعدم إعادة نشر البيانات؛ إحالة آمنة لموظف مخول."
+  }
+}
