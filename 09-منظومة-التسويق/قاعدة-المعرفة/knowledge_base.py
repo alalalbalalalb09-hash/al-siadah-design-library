@@ -3,6 +3,7 @@
 """قراءة آمنة لقاعدة معرفة المستشفى. لا يتصل بفيسبوك ولا يرسل رسائل."""
 import json
 from pathlib import Path
+from datetime import datetime, timezone
 
 BASE = Path(__file__).resolve().parent
 DATA = json.loads((BASE / "knowledge_base.json").read_text(encoding="utf-8"))
@@ -16,6 +17,29 @@ def public_facts():
         "phone": c["phone"]["value"],
         "address": c["address"]["value"],
     }
+
+def active_approved_records():
+    """يعيد السجلات المعتمدة وغير المنتهية فقط؛ لا يقرأ المسودات أو المرفوضة."""
+    records_file = BASE / "knowledge_records.json"
+    if not records_file.exists():
+        return []
+    records = json.loads(records_file.read_text(encoding="utf-8"))
+    now = datetime.now(timezone.utc)
+    active = []
+    for record in records:
+        if record.get("status") != "approved":
+            continue
+        expiry = record.get("expires_at")
+        if expiry:
+            try:
+                if datetime.fromisoformat(expiry.replace("Z", "+00:00")) <= now:
+                    continue
+            except ValueError:
+                continue
+        elif record.get("category") in {"doctor", "service", "price", "offer", "schedule"}:
+            continue
+        active.append(record)
+    return active
 
 def lookup(query):
     """يعيد حقائق عامة مطابقة أو يطلب مراجعة بشرية؛ لا يستنتج حقائق."""
