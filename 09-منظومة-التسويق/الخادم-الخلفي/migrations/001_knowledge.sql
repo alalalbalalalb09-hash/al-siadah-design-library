@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS knowledge_records (
   created_at timestamptz NOT NULL DEFAULT now(),
   created_by text NOT NULL REFERENCES hospital_staff(user_id),
   reviewed_at timestamptz,
+  reviewed_by text REFERENCES hospital_staff(user_id),
   approved_by text REFERENCES hospital_staff(user_id),
   decision_note text,
   expires_at timestamptz,
