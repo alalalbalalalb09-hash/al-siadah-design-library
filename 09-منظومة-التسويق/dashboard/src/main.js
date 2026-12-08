@@ -1,5 +1,3 @@
-import "./style.css";
-
 const AUTH_URL = "https://ep-tiny-bar-bgfysy8t.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth";
 const DATA_URL = "https://ep-tiny-bar-bgfysy8t.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1";
 let neonPromise;
@@ -49,8 +47,16 @@ function renderLogin(message = "", otpMode = false) {
         ${otpMode ? '<div class="field"><label for="otp">رمز التحقق</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز" required></div>' : ""}
         <button class="primary wide" type="submit">${otpMode ? "تحقق وادخل إلى اللوحة" : "أرسل رمز الدخول إلى بريدي"}</button>
       </form>
+      ${!otpMode ? '<button id="restoreSession" class="light wide" type="button" style="margin-top:10px">متابعة بجلسة محفوظة</button>' : ""}
       <p class="muted">لا تشارك رمز التحقق مع أي شخص. لا تطلب اللوحة كلمة مرورك.</p>
     </section></main>`;
+  const restoreButton = document.querySelector("#restoreSession");
+  if (restoreButton) restoreButton.addEventListener("click", async () => {
+    restoreButton.disabled = true;
+    restoreButton.textContent = "جارٍ التحقق…";
+    try { await loadSession(); }
+    catch (err) { renderLogin(err.message || "تعذر استعادة الجلسة."); }
+  });
   document.querySelector("#loginForm").addEventListener("submit", async e => {
     e.preventDefault();
     const email = document.querySelector("#email").value.trim().toLowerCase();
@@ -215,6 +221,6 @@ function renderReports() {
   document.querySelector("#chart").innerHTML = rows.length ? rows.map((r,i)=>`<div class="bar-group"><div class="bar" style="height:${Math.max(2,Number(r.reach||0)/max*100)}%"></div><div class="bar red" style="height:${Math.max(2,Number(r.engagements||0)/max*100)}%"></div><span class="bar-label">${i+1}</span></div>`).join("") : '<div class="empty">أضف أول تقرير لعرض الرسم البياني.</div>';
 }
 
+// لا يتم تحميل مكتبة المصادقة أو الاتصال بالشبكة عند فتح الصفحة.
+// تُحمّل المكتبة فقط عند طلب تسجيل الدخول أو استعادة جلسة محفوظة.
 renderLogin();
-// اعرض شاشة الدخول فوراً، ثم تحقق من الجلسة بعد ظهور الواجهة.
-window.setTimeout(() => loadSession().catch(err => renderLogin(err.message || "تعذر التحقق من جلسة الدخول.")), 900);
