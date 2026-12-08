@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة إدارة قاعدة المعرفة | مستشفى السيادة الحديث</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#172b4d;background:#f3f6fb}*{box-sizing:border-box}body{margin:0}.top{background:#123d72;color:white;padding:24px max(20px,calc((100% - 1180px)/2))}.top small{color:#d7e6fa}.wrap{max-width:1180px;margin:22px auto;padding:0 16px}.notice{background:#fff4df;border:1px solid #f0d49a;color:#6b4b0c;padding:13px 16px;border-radius:12px;margin-bottom:18px;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.panel{background:white;border:1px solid #e2e9f2;border-radius:14px;padding:16px}.stat b{display:block;font-size:27px;margin-top:8px}.muted{color:#65758b;font-size:13px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select,input,textarea,select{font:inherit;border:1px solid #d4deea;border-radius:9px;padding:10px;background:white;min-width:0}.toolbar input{flex:1;min-width:180px}button{font:inherit;border:0;border-radius:9px;padding:10px 15px;cursor:pointer;background:#174f8d;color:white}button.secondary{background:#eaf1f9;color:#174f8d}button.danger{background:#a83232}button:disabled{opacity:.5;cursor:not-allowed}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:right;padding:12px 9px;border-bottom:1px solid #edf1f6;font-size:14px}th{color:#62748a;font-weight:600}.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:12px;background:#eef2f7}.pending{background:#fff1d6;color:#855700}.approved{background:#e4f5eb;color:#17633a}.rejected,.expired{background:#fde8e8;color:#962e2e}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#52647a}textarea{min-height:70px;resize:vertical}.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{text-align:center;color:#708096;padding:24px}.foot{font-size:12px;color:#718096;margin:18px 0 32px;line-height:1.8}@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style></head>
+<body>
+<header class="top"><div><small>AL-SIADAH MODERN HOSPITAL</small><h1 style="margin:8px 0">لوحة إدارة قاعدة المعرفة</h1><div>إدارة المعلومات ومراجعة طلبات الاعتماد</div></div></header>
+<main class="wrap">
+<div class="notice"><b>تنبيه: نسخة تجريبية محلية.</b> التعديلات هنا تبقى داخل المتصفح حتى تصدير ملف JSON. لا يوجد تسجيل دخول أو إثبات هوية للمعتمد، ولا يتم إرسال أي شيء إلى فيسبوك أو إلى قاعدة التشغيل.</div>
+<section class="stats">
+<div class="stat"><span class="muted">إجمالي السجلات</span><b id="total">0</b></div>
+<div class="stat"><span class="muted">بانتظار المراجعة</span><b id="pending">0</b></div>
+<div class="stat"><span class="muted">معتمدة وسارية</span><b id="approved">0</b></div>
+<div class="stat"><span class="muted">منتهية أو مرفوضة</span><b id="inactive">0</b></div>
+</section>
+<div class="toolbar">
+<input id="search" placeholder="ابحث بالاسم أو المفتاح أو المعرّف">
+<select id="filter"><option value="all">كل الحالات</option><option value="pending_approval">بانتظار الاعتماد</option><option value="approved">معتمدة</option><option value="rejected">مرفوضة</option><option value="expired">منتهية</option></select>
+<button class="secondary" id="importBtn">استيراد JSON</button><input id="fileInput" type="file" accept="application/json" hidden>
+<button id="exportBtn">تصدير السجلات JSON</button>
+</div>
+<div class="grid">
+<section class="panel">
+<h2 style="margin-top:0">سجل المعلومات</h2><div class="table-wrap"><table><thead><tr><th>المعلومة</th><th>التصنيف</th><th>الحالة</th><th>الصلاحية</th><th>الإجراء</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="panel">
+<h2 style="margin-top:0">إضافة معلومة جديدة</h2>
+<form id="addForm"><div class="formgrid">
+<div class="field"><label>المعرّف (إنجليزي)</label><input name="id" pattern="[a-z0-9][a-z0-9_-]{2,63}" required placeholder="clinic-hours-01"></div>
+<div class="field"><label>التصنيف</label><select name="category" required><option value="service">خدمة</option><option value="doctor">طبيب</option><option value="price">سعر</option><option value="offer">عرض</option><option value="schedule">موعد / جدول</option><option value="department">قسم</option><option value="policy">سياسة</option><option value="contact">تواصل</option><option value="identity">هوية</option></select></div>
+<div class="field full"><label>اسم الحقل / المفتاح</label><input name="key" required placeholder="اسم الخدمة أو الطبيب"></div>
+<div class="field full"><label>القيمة</label><textarea name="value" required></textarea></div>
+<div class="field"><label>نطاق الاستخدام</label><input name="scope" required placeholder="مثلاً: منشورات العظام فقط"></div>
+<div class="field"><label>المصدر</label><input name="source" required placeholder="قرار إداري / تعميم"></div>
+<div class="field full"><label>تاريخ الانتهاء (إلزامي للخدمات والأسعار والعروض والأطباء والمواعيد)</label><input name="expires_at" type="datetime-local"></div>
+</div><button type="submit">إرسال للمراجعة</button></form>
+<hr style="border:0;border-top:1px solid #edf1f6;margin:18px 0">
+<h3>مراجعة الطلبات</h3><p class="muted">اختر سجلاً بحالة «بانتظار الاعتماد» لمراجعته. لا تعتمد معلومة قبل التحقق من مصدرها خارج هذه اللوحة.</p><div id="review" class="muted">لا يوجد طلب محدد.</div>
+</section></div>
+<p class="foot">مستشفى السيادة الحديث — ألوان الهوية: الأزرق والأحمر والأبيض. لا تُدخل أي بيانات مرضى أو معلومات شخصية في هذه اللوحة. يلزم قبل التشغيل الفعلي توفير خادم آمن، حسابات موظفين موثقة، صلاحيات، وسجل تدقيق محمي.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let records=[];let selected=null;
+const labels={identity:"هوية",contact:"تواصل",department:"قسم",service:"خدمة",doctor:"طبيب",price:"سعر",offer:"عرض",schedule:"جدول",policy:"سياسة"};
+const statusLabels={draft:"مسودة",pending_approval:"بانتظار الاعتماد",approved:"معتمدة",rejected:"مرفوضة",expired:"منتهية",suspended:"معلقة",scoped_confirmation:"تأكيد محدود"};
+const now=()=>new Date().toISOString();
+function isActive(r){return r.status==="approved"&&(!r.expires_at||new Date(r.expires_at)>new Date())}
+function effectiveStatus(r){if(r.status==="approved"&&r.expires_at&&new Date(r.expires_at)<=new Date())return "expired";return r.status}
+function render(){
+ $("total").textContent=records.length;$("pending").textContent=records.filter(r=>r.status==="pending_approval").length;
+ $("approved").textContent=records.filter(isActive).length;$("inactive").textContent=records.filter(r=>["rejected","expired"].includes(effectiveStatus(r))).length;
+ const q=$("search").value.trim().toLowerCase(),f=$("filter").value;
+ const shown=records.filter(r=>(f==="all"||effectiveStatus(r)===f)&&[r.id,r.key,String(r.value),r.scope].join(" ").toLowerCase().includes(q));
+ $("rows").innerHTML=shown.length?shown.map(r=>{const st=effectiveStatus(r);return '<tr><td><b>'+esc(r.key)+'</b><div class="muted">'+esc(r.id)+'</div><div class="muted">'+esc(String(r.value))+'</div></td><td>'+esc(labels[r.category]||r.category)+'</td><td><span class="pill '+(st==="approved"?"approved":st==="pending_approval"?"pending":st==="rejected"||st==="expired"?"rejected":"")+'">'+esc(statusLabels[st]||st)+'</span></td><td class="muted">'+(r.expires_at?esc(new Date(r.expires_at).toLocaleString("ar")):"—")+'</td><td><button class="secondary" data-review="'+esc(r.id)+'">مراجعة</button></td></tr>'}).join(""):'<tr><td colspan="5" class="empty">لا توجد سجلات مطابقة.</td></tr>';
+ document.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",()=>selectRecord(b.dataset.review)));
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function selectRecord(id){selected=records.find(r=>r.id===id);if(!selected)return;const r=selected;let html='<b>'+esc(r.key)+'</b><p>'+esc(String(r.value))+'</p><p>المصدر: '+esc(r.source)+'<br>النطاق: '+esc(r.scope)+'</p><p>الحالة: '+esc(statusLabels[effectiveStatus(r)]||r.status)+'</p>';
+ if(r.status==="pending_approval")html+='<div class="field"><label>اسم المسؤول الذي راجع المعلومة</label><input id="approver" placeholder="اسم المسؤول المخول"></div><div class="field"><label>ملاحظة القرار</label><input id="decisionNote" placeholder="سبب الاعتماد أو الرفض"></div><div class="actions"><button id="approve">اعتماد</button><button class="danger" id="reject">رفض</button></div>';
+ $("review").innerHTML=html;
+ if(r.status==="pending_approval"){
+ $("approve").onclick=()=>decision("approved");$("reject").onclick=()=>decision("rejected");
+ }}
+function decision(status){const approver=$("approver").value.trim(),note=$("decisionNote").value.trim();if(!approver||!note){alert("أدخل اسم المراجع وملاحظة القرار.");return}
+ if(status==="approved"&&["doctor","service","price","offer","schedule"].includes(selected.category)&&!selected.expires_at){alert("يلزم تاريخ انتهاء لهذه المعلومة.");return}
+ selected.status=status;selected.approved_by=approver;selected.reviewed_at=now();selected.decision_note=note;selected.version=(selected.version||1)+1;
+ render();selectRecord(selected.id);alert("سُجل القرار محلياً في هذه النسخة التجريبية. صدّر JSON لحفظ نسخة من التعديلات.");
+}
+$("addForm").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target),r=Object.fromEntries(d.entries());if(records.some(x=>x.id===r.id)){alert("المعرّف مستخدم مسبقاً.");return}
+ if(["doctor","service","price","offer","schedule"].includes(r.category)&&!r.expires_at){alert("تاريخ الانتهاء مطلوب لهذا التصنيف.");return}
+ r.created_at=now();r.reviewed_at=null;r.approved_by=null;r.decision_note=null;r.status="pending_approval";r.version=1;r.expires_at=r.expires_at?new Date(r.expires_at).toISOString():null;
+ records.push(r);e.target.reset();render();selectRecord(r.id);
+});
+$("search").addEventListener("input",render);$("filter").addEventListener("change",render);
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="knowledge_records.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data))throw Error("الملف يجب أن يحتوي قائمة سجلات");records=data;render();$("review").textContent="تم تحميل السجلات في الذاكرة المحلية."; }catch(err){alert("تعذر قراءة الملف: "+err.message)}e.target.value=""};
+render();
+</script></body></html>
