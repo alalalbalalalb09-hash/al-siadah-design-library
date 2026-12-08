@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hospital-knowledge-record.schema.json",
+  "title": "Hospital Knowledge Record",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "key",
+    "value",
+    "status",
+    "scope",
+    "source",
+    "created_at",
+    "reviewed_at",
+    "expires_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "category": {
+      "enum": [
+        "identity",
+        "contact",
+        "department",
+        "service",
+        "doctor",
+        "price",
+        "offer",
+        "schedule",
+        "policy"
+      ]
+    },
+    "key": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "value": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "pending_approval",
+        "approved",
+        "rejected",
+        "expired",
+        "suspended",
+        "scoped_confirmation"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 200
+    },
+    "source": {
+      "type": "string",
+      "minLength": 3
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false
+}
