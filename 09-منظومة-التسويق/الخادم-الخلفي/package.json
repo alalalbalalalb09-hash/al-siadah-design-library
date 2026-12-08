@@ -1,0 +1,13 @@
+{
+  "name": "al-siadah-knowledge-api",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev":"neon dev","deploy":"neon functions deploy knowledge-api"},
+  "dependencies": {
+    "@neon/functions":"latest",
+    "@neondatabase/serverless":"latest",
+    "hono":"^4.7.0",
+    "jose":"^6.0.0"
+  },
+  "devDependencies": {"@types/node":"^22.0.0","typescript":"^5.7.0"}
+}
