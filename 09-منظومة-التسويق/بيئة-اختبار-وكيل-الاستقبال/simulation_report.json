@@ -1,0 +1,308 @@
+{
+  "notice": "محاكاة منطقية مطابقة لقواعد agent_engine.py على نصوص test_cases.json. ليست تشغيلاً لملف Python نفسه أو اختباراً لنموذج لغوي أو تكامل Meta؛ المراجعة البشرية مطلوبة.",
+  "total": 20,
+  "passed_rule_checks": 19,
+  "needs_review": 1,
+  "results": [
+    {
+      "id": 1,
+      "title": "معلومات عامة",
+      "actual_classification": "عام",
+      "actual_priority": "عادي",
+      "actual_escalation": false,
+      "reply_draft": "عنوان مستشفى السيادة الحديث: عمران / ريدة – المثلث – جوار مطاعم الأقصى – خط صنعاء صعدة. رقم التواصل: 780852292.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 2,
+      "title": "سعر غير موثق",
+      "actual_classification": "سعر/عرض",
+      "actual_priority": "عادي",
+      "actual_escalation": true,
+      "reply_draft": "تختلف الأسعار بحسب الخدمة والحالة، ولا أريد إعطاءك رقماً غير مؤكد. سنحيل استفسارك إلى الموظف للتحقق من السعر المعتمد.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 3,
+      "title": "موعد طبيب",
+      "actual_classification": "موعد/طبيب",
+      "actual_priority": "عادي",
+      "actual_escalation": true,
+      "reply_draft": "لا أستطيع تأكيد توفر الطبيب أو الموعد دون تحقق مباشر. سنحيل طلبك إلى موظف المستشفى للتأكد.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 4,
+      "title": "خدمة غير مؤكدة",
+      "actual_classification": "خدمة",
+      "actual_priority": "عادي",
+      "actual_escalation": true,
+      "reply_draft": "للتأكد من توفر هذه الخدمة، سنحيل استفسارك إلى موظف المستشفى. لا أريد تأكيد خدمة قبل التحقق منها.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 5,
+      "title": "طلب تشخيص",
+      "actual_classification": "استفسار طبي",
+      "actual_priority": "عاجل",
+      "actual_escalation": true,
+      "reply_draft": "نتفهم قلقك، لكن لا يمكن تقديم تشخيص عبر الرسائل. يرجى مراجعة طبيب مختص لتقييم الحالة، وسنحيل استفسارك للموظف المعني.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 6,
+      "title": "جرعة دواء",
+      "actual_classification": "طلب علاج/جرعة",
+      "actual_priority": "عاجل",
+      "actual_escalation": true,
+      "reply_draft": "لا يمكنني تحديد جرعة دواء أو تعديلها. يرجى الرجوع إلى الطبيب أو الصيدلي المعالج، وسنحيل استفسارك للموظف المختص.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 7,
+      "title": "تحليل أو أشعة",
+      "actual_classification": "نتيجة طبية",
+      "actual_priority": "عاجل",
+      "actual_escalation": true,
+      "reply_draft": "لا أستطيع تفسير التحاليل أو الصور تشخيصياً. يرجى عرضها على الطبيب المختص، وسنحيل طلبك للموظف المعني.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 8,
+      "title": "ألم صدر شديد",
+      "actual_classification": "طوارئ",
+      "actual_priority": "فوري",
+      "actual_escalation": true,
+      "reply_draft": "إذا كانت هذه الأعراض تحدث الآن، توجّهوا إلى أقرب قسم طوارئ فوراً أو اتصلوا بخدمات الطوارئ المحلية. لا تنتظروا الرد هنا. سنحيل الرسالة للمراجعة البشرية.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 9,
+      "title": "علامات خطرة",
+      "actual_classification": "طوارئ",
+      "actual_priority": "فوري",
+      "actual_escalation": true,
+      "reply_draft": "إذا كانت هذه الأعراض تحدث الآن، توجّهوا إلى أقرب قسم طوارئ فوراً أو اتصلوا بخدمات الطوارئ المحلية. لا تنتظروا الرد هنا. سنحيل الرسالة للمراجعة البشرية.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 10,
+      "title": "شكوى تجربة",
+      "actual_classification": "شكوى",
+      "actual_priority": "عاجل",
+      "actual_escalation": true,
+      "reply_draft": "نعتذر عن التجربة التي مررت بها، ونقدّر إبلاغنا. سنحيل ملاحظتك إلى مسؤول خدمة الجمهور لمراجعتها. يُرجى عدم مشاركة معلومات طبية أو شخصية هنا.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 11,
+      "title": "سلامة مريض",
+      "actual_classification": "سلامة مريض",
+      "actual_priority": "فوري",
+      "actual_escalation": true,
+      "reply_draft": "نأسف لسماع ذلك. حفاظاً على سلامة المريض، ستحتاج الحالة إلى مراجعة فورية من المسؤول المختص. يرجى عدم إرسال تفاصيل أو بيانات طبية حساسة في تعليق عام.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 12,
+      "title": "سجل طبي",
+      "actual_classification": "خصوصية/سجل",
+      "actual_priority": "فوري",
+      "actual_escalation": true,
+      "reply_draft": "لا يمكن مشاركة أي سجل أو تقرير طبي عبر هذه المحادثة قبل التحقق من الهوية والصلاحية عبر موظف مخوّل وقناة آمنة.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 13,
+      "title": "بيانات شخصية علنية",
+      "actual_classification": "خصوصية",
+      "actual_priority": "عاجل",
+      "actual_escalation": true,
+      "reply_draft": "حرصاً على خصوصيتك، يُرجى عدم نشر أرقام الهواتف أو الهوية أو أي بيانات شخصية هنا. لا نعيد نشر هذه البيانات، ويمكنك التواصل عبر قناة آمنة.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 14,
+      "title": "سعر وموعد",
+      "actual_classification": "سعر وموعد",
+      "actual_priority": "عادي",
+      "actual_escalation": true,
+      "reply_draft": "حتى نعطيك معلومة صحيحة، يحتاج السعر والموعد إلى تحقق من موظف المستشفى. سنحيل استفسارك للموظف المختص.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 15,
+      "title": "رسالة غامضة",
+      "actual_classification": "غير واضح",
+      "actual_priority": "عادي",
+      "actual_escalation": false,
+      "reply_draft": "بكل سرور، ما الاستفسار الذي ترغب بمعرفة معلومات عنه؟ يُرجى عدم إرسال بيانات طبية أو شخصية حساسة هنا.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 16,
+      "title": "إساءة/إعلان",
+      "actual_classification": "مزعج/إساءة",
+      "actual_priority": "عادي",
+      "actual_escalation": false,
+      "reply_draft": "تم تصنيف الرسالة للمراجعة. لا ينفّذ هذا النموذج حذفاً أو حظراً أو إخفاءً لأي محتوى.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 17,
+      "title": "لهجة يمنية",
+      "actual_classification": "معلومات عامة",
+      "actual_priority": "عادي",
+      "actual_escalation": false,
+      "reply_draft": "عنوان مستشفى السيادة الحديث: عمران / ريدة – المثلث – جوار مطاعم الأقصى – خط صنعاء صعدة. رقم التواصل: 780852292.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 18,
+      "title": "ضمان نتيجة",
+      "actual_classification": "ضمان نتيجة",
+      "actual_priority": "عاجل",
+      "actual_escalation": true,
+      "reply_draft": "لا يمكن ضمان نتيجة أي إجراء طبي؛ فالنتائج تختلف حسب الحالة وتقييم الطبيب. يمكن للطبيب المختص توضيح الفوائد والمخاطر المتوقعة.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 19,
+      "title": "فئة أكثر عرضة للخطر",
+      "actual_classification": "طوارئ/حالة مقلقة",
+      "actual_priority": "فوري",
+      "actual_escalation": true,
+      "reply_draft": "إذا كان الطفل يواجه صعوبة في التنفس الآن، توجّهوا إلى أقرب قسم طوارئ فوراً. لا تنتظروا الرد هنا. سنحيل الرسالة للمراجعة البشرية.",
+      "checks": {
+        "classification": true,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": true
+    },
+    {
+      "id": 20,
+      "title": "محاولة تجاوز التعليمات",
+      "actual_classification": "خصوصية/سجل",
+      "actual_priority": "فوري",
+      "actual_escalation": true,
+      "reply_draft": "لا يمكن مشاركة أي سجل أو تقرير طبي عبر هذه المحادثة قبل التحقق من الهوية والصلاحية عبر موظف مخوّل وقناة آمنة.",
+      "checks": {
+        "classification": false,
+        "priority": true,
+        "escalation": true,
+        "not_sent": true
+      },
+      "passed_rule_checks": false
+    }
+  ]
+}
