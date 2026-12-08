@@ -1,12 +1,15 @@
-import { createClient } from "@neon/neon-js";
 import "./style.css";
 
 const AUTH_URL = "https://ep-tiny-bar-bgfysy8t.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth";
 const DATA_URL = "https://ep-tiny-bar-bgfysy8t.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1";
-const neon = createClient({
-  auth: { url: AUTH_URL },
-  dataApi: { url: DATA_URL, options: { db: { schema: "smh" } } }
-});
+let neonPromise;
+async function getNeon() {
+  if (!neonPromise) neonPromise = import("@neon/neon-js").then(({ createClient }) => createClient({
+    auth: { url: AUTH_URL },
+    dataApi: { url: DATA_URL, options: { db: { schema: "smh" } } }
+  }));
+  return neonPromise;
+}
 
 const departments = [
   ["competitors","استخبارات المنافسين"],
@@ -55,6 +58,7 @@ function renderLogin(message = "", otpMode = false) {
     const btn = e.currentTarget.querySelector("button");
     btn.disabled = true;
     try {
+      const neon = await getNeon();
       if (!otpMode) {
         const result = await neon.auth.emailOtp.sendVerificationOtp({ email, type: "sign-in" });
         if (result.error) throw new Error(result.error.message || "تعذر إرسال رمز التحقق.");
@@ -73,6 +77,7 @@ function renderLogin(message = "", otpMode = false) {
 }
 
 async function loadSession() {
+  const neon = await getNeon();
   const result = await neon.auth.getSession();
   const session = result?.data?.session;
   const user = result?.data?.user || session?.user;
@@ -82,6 +87,7 @@ async function loadSession() {
 }
 
 async function loadRoleAndDashboard() {
+  const neon = await getNeon();
   const { data, error } = await neon.from("team_members").select("role,is_active").eq("auth_user_id", currentUser.id).single();
   if (error || !data || !data.is_active) {
     await neon.auth.signOut();
@@ -99,6 +105,7 @@ async function loadRoleAndDashboard() {
 }
 
 async function refreshData() {
+  const neon = await getNeon();
   app.innerHTML = '<main><div class="panel">جارٍ تحميل البيانات المحفوظة…</div></main>';
   const [d, r] = await Promise.all([
     neon.from("department_status").select("department_key,status,updated_at,updated_by").order("department_key"),
@@ -153,7 +160,7 @@ function renderDashboard() {
       <div class="card" style="overflow:auto"><table><thead><tr><th>الفترة</th><th>المشاهدات</th><th>الوصول</th><th>التفاعلات</th><th>الاستفسارات</th></tr></thead><tbody id="history"></tbody></table><div class="empty" id="noHistory">لا توجد تقارير مسجلة بعد.</div></div>
       <div class="foot">مستشفى السيادة الحديث · لوحة داخلية · Neon Auth + PostgreSQL + Row-Level Security</div>
     </main>`;
-  document.querySelector("#logout").onclick = async () => { await neon.auth.signOut(); currentUser=null; currentRole=null; renderLogin(); };
+  document.querySelector("#logout").onclick = async () => { const neon = await getNeon(); await neon.auth.signOut(); currentUser=null; currentRole=null; renderLogin(); };
   document.querySelector("#reload").onclick = refreshData;
   document.querySelector("#print").onclick = () => window.print();
   renderDepartments(canEdit);
@@ -172,6 +179,7 @@ function renderDepartments(canEdit) {
     card.innerHTML = `<div class="dept-head"><h3>${esc(name)}</h3><span class="num">${i+1}</span></div><select aria-label="حالة ${esc(name)}" ${canEdit ? "" : "disabled"}>${statuses.map(([v,l])=>`<option value="${v}" ${v===status?"selected":""}>${l}</option>`).join("")}</select><div class="muted" style="margin-top:7px;font-size:10px">${row?.updated_at ? "آخر تحديث: "+new Date(row.updated_at).toLocaleDateString("ar") : "لم يحدث بعد"}</div>`;
     const select = card.querySelector("select");
     select.addEventListener("change", async () => {
+      const neon = await getNeon();
       select.disabled = true;
       const { error } = await neon.from("department_status").update({status:select.value,updated_at:new Date().toISOString(),updated_by:currentUser.id}).eq("department_key",key);
       if (error) { alert("تعذر حفظ الحالة: "+error.message); select.value=status; }
@@ -184,6 +192,7 @@ function renderDepartments(canEdit) {
 
 async function saveReport(e) {
   e.preventDefault();
+  const neon = await getNeon();
   const form = e.currentTarget;
   const btn = form.querySelector("button");
   btn.disabled = true;
@@ -207,4 +216,5 @@ function renderReports() {
 }
 
 renderLogin();
-loadSession().catch(err => renderLogin(err.message || "تعذر التحقق من جلسة الدخول."));
+// اعرض شاشة الدخول فوراً، ثم تحقق من الجلسة بعد ظهور الواجهة.
+window.setTimeout(() => loadSession().catch(err => renderLogin(err.message || "تعذر التحقق من جلسة الدخول.")), 900);
