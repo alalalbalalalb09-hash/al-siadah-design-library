@@ -1,0 +1,15 @@
+{
+  "name": "smh-marketing-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@neondatabase/neon-js": "0.9.0-beta"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  }
+}
