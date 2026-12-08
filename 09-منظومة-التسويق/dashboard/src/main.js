@@ -3,7 +3,6 @@ import "./style.css";
 
 const AUTH_URL = "https://ep-tiny-bar-bgfysy8t.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth";
 const DATA_URL = "https://ep-tiny-bar-bgfysy8t.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1";
-const ADMIN_EMAIL = "alalalbalalalb09@gmail.com";
 const neon = createClient({
   auth: { url: AUTH_URL },
   dataApi: { url: DATA_URL, options: { db: { schema: "smh" } } }
@@ -43,7 +42,7 @@ function renderLogin(message = "", otpMode = false) {
       <p class="muted">${otpMode ? "أرسلنا طلب رمز تحقق إلى بريدك. أدخل الرمز الذي وصلك." : "استخدم البريد المعتمد للمدير. لا يوجد تسجيل عام."}</p>
       <div id="authMessage">${message ? `<div class="error">${esc(message)}</div>` : ""}</div>
       <form id="loginForm">
-        <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" value="${ADMIN_EMAIL}" required autocomplete="email" ${otpMode ? "readonly" : ""}></div>
+        <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" value="alalalbalalalb09@gmail.com" required autocomplete="email" ${otpMode ? "readonly" : ""}></div>
         ${otpMode ? '<div class="field"><label for="otp">رمز التحقق</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز" required></div>' : ""}
         <button class="primary wide" type="submit">${otpMode ? "تحقق وادخل إلى اللوحة" : "أرسل رمز الدخول إلى بريدي"}</button>
       </form>
@@ -57,7 +56,6 @@ function renderLogin(message = "", otpMode = false) {
     btn.disabled = true;
     try {
       if (!otpMode) {
-        if (email !== ADMIN_EMAIL) throw new Error("هذا البريد غير معتمد للدخول إلى لوحة المدير.");
         const result = await neon.auth.emailOtp.sendVerificationOtp({ email, type: "sign-in" });
         if (result.error) throw new Error(result.error.message || "تعذر إرسال رمز التحقق.");
         renderLogin("تم طلب رمز التحقق. افحص البريد الوارد ومجلد الرسائل غير المرغوب فيها.", true);
@@ -79,11 +77,6 @@ async function loadSession() {
   const session = result?.data?.session;
   const user = result?.data?.user || session?.user;
   if (!session || !user) { renderLogin(); return; }
-  if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) {
-    await neon.auth.signOut();
-    renderLogin("هذا الحساب غير مخول بالدخول إلى لوحة المستشفى.");
-    return;
-  }
   currentUser = user;
   await loadRoleAndDashboard();
 }
