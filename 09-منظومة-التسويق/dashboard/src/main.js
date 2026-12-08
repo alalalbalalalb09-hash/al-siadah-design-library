@@ -1,4 +1,4 @@
-import { createClient } from "@neondatabase/neon-js";
+import { createClient } from "@neon/neon-js";
 import "./style.css";
 
 const AUTH_URL = "https://ep-tiny-bar-bgfysy8t.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth";
