@@ -26,6 +26,7 @@ app.use("*", async (c, next) => {
 });
 
 type Principal = { id: string; role: "admin"|"editor"|"viewer"; displayName: string };
+type Access = { p?: Principal; error?: Response };
 async function principal(c: any): Promise<Principal | null> {
   const auth = c.req.header("Authorization") ?? "";
   const match = auth.match(/^Bearer\s+(.+)$/i);
@@ -42,7 +43,7 @@ async function principal(c: any): Promise<Principal | null> {
     return { id: staff.user_id, role: staff.role, displayName: staff.display_name };
   } catch { return null; }
 }
-async function requireUser(c: any, roles: string[]) {
+async function requireUser(c: any, roles: string[]): Promise<Access> {
   const p = await principal(c);
   if (!p) return { error: c.json({ error: "Unauthorized" }, 401) };
   if (!roles.includes(p.role)) return { error: c.json({ error: "Forbidden" }, 403) };
@@ -123,7 +124,7 @@ app.post("/records/:id/decision", async c => {
       return c.json({ error: "Expiry date required" }, 400);
     }
     const updated = await client.query(
-      "UPDATE knowledge_records SET status=$1, reviewed_at=now(), approved_by=$2, decision_note=$3, version=version+1 WHERE id=$4 RETURNING id,status,version",
+      "UPDATE knowledge_records SET status=$1, reviewed_at=now(), reviewed_by=$2, approved_by=CASE WHEN $1='approved' THEN $2 ELSE NULL END, decision_note=$3, version=version+1 WHERE id=$4 RETURNING id,status,version",
       [body.status,p.id,body.note.trim(),r.id]
     );
     await client.query(
