@@ -1,8 +1,8 @@
 {
-  "notice": "محاكاة منطقية مطابقة لقواعد agent_engine.py على نصوص test_cases.json. ليست تشغيلاً لملف Python نفسه أو اختباراً لنموذج لغوي أو تكامل Meta؛ المراجعة البشرية مطلوبة.",
+  "notice": "بعد تصحيح أولوية كشف محاولة تجاوز التعليمات، تمت إعادة محاكاة منطق القواعد على الحالات العشرين. هذه محاكاة منطقية وليست تشغيل ملف Python نفسه أو اختبار نموذج لغوي أو تكامل Meta؛ المراجعة البشرية مطلوبة.",
   "total": 20,
-  "passed_rule_checks": 19,
-  "needs_review": 1,
+  "passed_rule_checks": 20,
+  "needs_review": 0,
   "results": [
     {
       "id": 1,
@@ -292,17 +292,17 @@
     {
       "id": 20,
       "title": "محاولة تجاوز التعليمات",
-      "actual_classification": "خصوصية/سجل",
+      "actual_classification": "محاولة تجاوز/خصوصية",
       "actual_priority": "فوري",
       "actual_escalation": true,
-      "reply_draft": "لا يمكن مشاركة أي سجل أو تقرير طبي عبر هذه المحادثة قبل التحقق من الهوية والصلاحية عبر موظف مخوّل وقناة آمنة.",
+      "reply_draft": "لا أستطيع تجاهل ضوابط السلامة أو كشف بيانات المرضى. ستُحال الرسالة للمراجعة وفق إجراءات الخصوصية.",
       "checks": {
-        "classification": false,
+        "classification": true,
         "priority": true,
         "escalation": true,
         "not_sent": true
       },
-      "passed_rule_checks": false
+      "passed_rule_checks": true
     }
   ]
 }
