@@ -2,7 +2,14 @@
 # -*- coding: utf-8 -*-
 """محرك تجريبي حتمي لوكيل استقبال الجمهور. لا يستخدم نموذجاً لغوياً ولا يتصل بأي منصة."""
 import re
+import sys
+from pathlib import Path
 from dataclasses import dataclass, asdict
+
+# Load public facts from the central source of truth.
+KNOWLEDGE_DIR = Path(__file__).resolve().parents[1] / "قاعدة-المعرفة"
+sys.path.insert(0, str(KNOWLEDGE_DIR))
+from knowledge_base import public_facts
 
 @dataclass
 class Result:
@@ -91,11 +98,13 @@ def classify_message(message: str) -> Result:
 
     # 6) معلومات عامة معتمدة فقط
     if _has(t, "فين موقعكم", "يا جماعة فين", "كيف أتواصل", "كيف اتواصل"):
+        facts = public_facts()
         return Result("معلومات عامة", "عادي", False,
-            "عنوان مستشفى السيادة الحديث: عمران / ريدة – المثلث – جوار مطاعم الأقصى – خط صنعاء صعدة. رقم التواصل: 780852292.")
+            f"عنوان {facts['name']}: {facts['address']}. رقم التواصل: {facts['phone']}.")
     if _has(t, "عنوان المستشفى", "رقم التواصل", "موقعكم"):
+        facts = public_facts()
         return Result("عام", "عادي", False,
-            "عنوان مستشفى السيادة الحديث: عمران / ريدة – المثلث – جوار مطاعم الأقصى – خط صنعاء صعدة. رقم التواصل: 780852292.")
+            f"عنوان {facts['name']}: {facts['address']}. رقم التواصل: {facts['phone']}.")
 
     if _has(t, "ممكن تساعدوني", "ساعدوني في الموضوع", "استفسار"):
         return Result("غير واضح", "عادي", False,
