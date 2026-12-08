@@ -27,8 +27,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: 09-منظومة-التسويق/dashboard/package-lock.json
       - name: Install dependencies
         working-directory: 09-منظومة-التسويق/dashboard
         run: npm install
